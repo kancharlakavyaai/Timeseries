@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Series in Data Science - Complete Theoretical Manual</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --text:#202938; --muted:#5d6878;
+  --primary:#2857d9; --primary2:#eaf0ff; --border:#dfe5ef;
+  --code:#172033; --accent:#0f766e; --warn:#fff7df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#172554,#2857d9);color:white;padding:48px 22px}
+header .wrap, main{max-width:1120px;margin:auto}
+h1{font-size:42px;line-height:1.15;margin:0 0 12px}
+h2{font-size:30px;color:#172554;margin-top:48px;border-bottom:2px solid var(--border);padding-bottom:8px}
+h3{font-size:22px;color:#2446a8;margin-top:30px}
+h4{font-size:18px;margin-top:22px}
+.subtitle{font-size:19px;opacity:.92;max-width:850px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:20px;margin:5px 5px 0 0;font-size:13px}
+main{padding:30px 18px 70px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin:20px 0;box-shadow:0 3px 12px rgba(20,35,70,.05)}
+.toc{columns:2;column-gap:45px}
+.toc a{display:block;color:var(--primary);text-decoration:none;padding:4px 0}
+.definition{border-left:5px solid var(--primary);background:var(--primary2);padding:18px 20px;margin:18px 0}
+.note{border-left:5px solid var(--accent);background:#ecfdf5;padding:16px 20px}
+.warning{border-left:5px solid #d99b00;background:var(--warn);padding:16px 20px}
+.formula{font-family:Georgia,serif;font-size:20px;text-align:center;background:#f0f3f8;padding:15px;border-radius:8px;margin:15px 0}
+pre{background:var(--code);color:#e8edf7;padding:18px;border-radius:9px;overflow:auto}
+code{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:18px 0;background:white}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left}
+th{background:#eef2ff}
+ul,ol{padding-left:26px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.small{color:var(--muted);font-size:14px}
+.qa{background:#fafbff;border:1px solid var(--border);padding:15px;border-radius:9px;margin:10px 0}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:700px){h1{font-size:32px}.toc{columns:1}.grid{grid-template-columns:1fr}}
+@media print{body{background:white}.card{box-shadow:none}header{background:#172554}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>Time Series in Data Science</h1>
+<div class="subtitle">Complete Theoretical Teaching Manual: concepts, terminology, statistical foundations, forecasting methods, machine learning, deep learning, evaluation, and project workflow.</div>
+<span class="badge">Beginner → Advanced</span>
+<span class="badge">Theory First</span>
+<span class="badge">Data Science Focus</span>
+<span class="badge">Classroom Ready</span>
+</div>
+</header>
+
+<main>
+<section class="card">
+<h2 style="margin-top:0">How to Use This Manual</h2>
+<p>This manual is organized so that a learner first understands <strong>what a time series is and why time matters</strong>, then learns its patterns, statistical properties, forecasting methods, and finally machine-learning and deep-learning approaches.</p>
+<div class="definition"><strong>Core idea:</strong> A time series is not simply a dataset containing a date column. It is a sequence of observations whose temporal ordering carries information.</div>
+</section>
+
+<section class="card" id="toc">
+<h2 style="margin-top:0">Contents</h2>
+<div class="toc">
+<a href="#s1">1. Introduction to Time Series</a>
+<a href="#s2">2. Time Series Terminology</a>
+<a href="#s3">3. Types of Time Series</a>
+<a href="#s4">4. Time Series Components</a>
+<a href="#s5">5. Trend</a>
+<a href="#s6">6. Seasonality</a>
+<a href="#s7">7. Cycles and Irregularity</a>
+<a href="#s8">8. Additive and Multiplicative Models</a>
+<a href="#s9">9. Time Series Data Preparation</a>
+<a href="#s10">10. Visualization and EDA</a>
+<a href="#s11">11. Resampling</a>
+<a href="#s12">12. Rolling Statistics</a>
+<a href="#s13">13. Lag and Differencing</a>
+<a href="#s14">14. Stationarity</a>
+<a href="#s15">15. ADF and KPSS</a>
+<a href="#s16">16. Autocorrelation and ACF</a>
+<a href="#s17">17. PACF</a>
+<a href="#s18">18. Decomposition</a>
+<a href="#s19">19. Forecasting</a>
+<a href="#s20">20. Naive and Baseline Models</a>
+<a href="#s21">21. Exponential Smoothing</a>
+<a href="#s22">22. AR, MA and ARMA</a>
+<a href="#s23">23. ARIMA</a>
+<a href="#s24">24. SARIMA</a>
+<a href="#s25">25. ML for Time Series</a>
+<a href="#s26">26. Feature Engineering</a>
+<a href="#s27">27. Time-Based Validation</a>
+<a href="#s28">28. Forecast Evaluation</a>
+<a href="#s29">29. LSTM and Deep Learning</a>
+<a href="#s30">30. Complete Workflow</a>
+<a href="#s31">31. Common Mistakes</a>
+<a href="#s32">32. Classroom Questions</a>
+<a href="#s33">33. Final Cheat Sheet</a>
+</div>
+</section>
+
+<section class="card" id="s1">
+<h2>1. Introduction to Time Series</h2>
+<h3>Definition</h3>
+<p>A <strong>time series</strong> is a sequence of observations indexed by time and arranged in chronological order.</p>
+<div class="formula">Y<sub>t</sub> = observed value at time t</div>
+<p>Examples include daily sales, hourly electricity demand, monthly revenue, daily temperature, stock prices, website traffic, and sensor readings.</p>
+<h3>Why is time special?</h3>
+<p>In ordinary supervised learning, the order of rows often does not carry meaning. In time series, the order can be fundamental because the past may contain information about the future.</p>
+<div class="note"><strong>Teaching sentence:</strong> “In time series, we do not just ask what happened; we ask when it happened, what happened before it, what pattern repeats, and what may happen next.”</div>
+</section>
+
+<section class="card" id="s2">
+<h2>2. Time Series Terminology</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Time index</td><td>The chronological index such as date, month, timestamp, or year.</td></tr>
+<tr><td>Observation</td><td>A measured value at a particular time.</td></tr>
+<tr><td>Frequency</td><td>How often observations occur: hourly, daily, weekly, monthly, etc.</td></tr>
+<tr><td>Univariate</td><td>One variable measured over time.</td></tr>
+<tr><td>Multivariate</td><td>Several variables measured over time.</td></tr>
+<tr><td>Forecast</td><td>An estimate of a future observation.</td></tr>
+<tr><td>Horizon</td><td>How far into the future we forecast.</td></tr>
+<tr><td>Lag</td><td>A previous observation relative to the current time.</td></tr>
+<tr><td>Residual</td><td>The part not explained by a model.</td></tr>
+</table>
+</section>
+
+<section class="card" id="s3">
+<h2>3. Types of Time Series</h2>
+<h3>Univariate Time Series</h3>
+<p>Only one variable is modeled through time.</p>
+<p>Example: daily sales.</p>
+<h3>Multivariate Time Series</h3>
+<p>Multiple variables evolve over time and may influence one another.</p>
+<p>Example: electricity consumption together with temperature, humidity, holidays, and industrial activity.</p>
+<h3>Regular vs Irregular Time Series</h3>
+<p>A regular series has observations at consistent intervals. An irregular series has unevenly spaced observations. Many forecasting techniques assume or work best with a well-defined regular frequency.</p>
+</section>
+
+<section class="card" id="s4">
+<h2>4. Components of a Time Series</h2>
+<p>A useful conceptual decomposition is:</p>
+<div class="formula">Observed = Trend + Seasonality + Cycle + Irregular component</div>
+<ul>
+<li><strong>Trend:</strong> long-term direction.</li>
+<li><strong>Seasonality:</strong> systematic pattern repeating at a known fixed period.</li>
+<li><strong>Cycle:</strong> broader rises and falls whose duration is not necessarily fixed.</li>
+<li><strong>Irregular component:</strong> unpredictable variation or noise.</li>
+</ul>
+<p>Not every series visibly contains all four components.</p>
+</section>
+
+<section class="card" id="s5">
+<h2>5. Trend</h2>
+<p>A trend describes the long-term movement in the level of a series.</p>
+<ul><li>Upward trend</li><li>Downward trend</li><li>Approximately constant level</li><li>Nonlinear trend</li></ul>
+<p>A trend does not mean every observation increases. A noisy series can still have an upward long-term direction.</p>
+</section>
+
+<section class="card" id="s6">
+<h2>6. Seasonality</h2>
+<p>Seasonality is a pattern that repeats at a fixed and known interval.</p>
+<table>
+<tr><th>Data frequency</th><th>Possible seasonal period</th></tr>
+<tr><td>Hourly</td><td>24 for daily seasonality</td></tr>
+<tr><td>Daily</td><td>7 for weekly seasonality</td></tr>
+<tr><td>Monthly</td><td>12 for yearly seasonality</td></tr>
+<tr><td>Quarterly</td><td>4 for yearly seasonality</td></tr>
+</table>
+<p>Examples: retail sales during festivals, restaurant demand on weekends, monthly hotel occupancy, and electricity demand by hour.</p>
+<div class="note"><strong>Trend vs seasonality:</strong> Trend is long-term direction; seasonality is a repeating pattern with a specific period.</div>
+</section>
+
+<section class="card" id="s7">
+<h2>7. Cycles and Irregularity</h2>
+<h3>Cycle</h3>
+<p>A cycle is a long-term fluctuation around a trend. Unlike seasonality, a cycle does not have to repeat at a fixed, known interval.</p>
+<h3>Irregular / Random Component</h3>
+<p>This represents unexpected movements caused by events that are difficult to model precisely: sudden disruptions, accidents, unusual weather, measurement errors, and other shocks.</p>
+</section>
+
+<section class="card" id="s8">
+<h2>8. Additive and Multiplicative Models</h2>
+<h3>Additive Model</h3>
+<div class="formula">Y<sub>t</sub> = T<sub>t</sub> + S<sub>t</sub> + R<sub>t</sub></div>
+<p>Useful when the size of seasonal fluctuations is approximately constant as the level changes.</p>
+<h3>Multiplicative Model</h3>
+<div class="formula">Y<sub>t</sub> = T<sub>t</sub> × S<sub>t</sub> × R<sub>t</sub></div>
+<p>Useful when seasonal variation grows or shrinks in proportion to the series level.</p>
+<div class="note">A practical clue: if the seasonal swings become larger as the series level rises, a multiplicative structure may be appropriate.</div>
+</section>
+
+<section class="card" id="s9">
+<h2>9. Time Series Data Preparation</h2>
+<p>Before modeling, ensure that the time information is valid.</p>
+<ol>
+<li>Parse dates correctly.</li>
+<li>Sort observations chronologically.</li>
+<li>Check duplicate timestamps.</li>
+<li>Check missing timestamps and missing values.</li>
+<li>Understand the observation frequency.</li>
+<li>Set an appropriate time index.</li>
+<li>Handle outliers carefully.</li>
+<li>Check whether transformations are required.</li>
+</ol>
+<pre><code>import pandas as pd
+
+df['Date'] = pd.to_datetime(df['Date'])
+df = df.sort_values('Date')
+df = df.set_index('Date')
+
+print(df.info())
+print(df.isna().sum())</code></pre>
+<div class="warning"><strong>Important:</strong> A missing value and a missing timestamp are different problems. A missing sales value on an existing date is different from an entire missing date.</div>
+</section>
+
+<section class="card" id="s10">
+<h2>10. Visualization and Exploratory Analysis</h2>
+<p>Visualization is the first diagnostic tool in time series.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+plt.figure(figsize=(12,5))
+plt.plot(df.index, df['Sales'])
+plt.xlabel('Date')
+plt.ylabel('Sales')
+plt.title('Sales Over Time')
+plt.show()</code></pre>
+<p>Ask:</p>
+<ul>
+<li>Is there a trend?</li>
+<li>Is there seasonality?</li>
+<li>Are there sudden jumps?</li>
+<li>Are there outliers?</li>
+<li>Does variability change over time?</li>
+<li>Are there missing periods?</li>
+</ul>
+</section>
+
+<section class="card" id="s11">
+<h2>11. Resampling</h2>
+<p>Resampling changes the time frequency of observations.</p>
+<p>For example, daily sales can be aggregated into weekly or monthly sales.</p>
+<pre><code>weekly = df['Sales'].resample('W').sum()
+monthly = df['Sales'].resample('ME').sum()
+monthly_average = df['Sales'].resample('ME').mean()</code></pre>
+<p>The aggregation function depends on the meaning of the variable. Sales may be summed, while temperature is often averaged.</p>
+</section>
+
+<section class="card" id="s12">
+<h2>12. Rolling / Moving Statistics</h2>
+<p>A rolling statistic summarizes a moving window of observations.</p>
+<pre><code>df['rolling_7'] = df['Sales'].rolling(window=7).mean()</code></pre>
+<p>For a 3-point rolling mean:</p>
+<div class="formula">MA<sub>t</sub> = (Y<sub>t</sub> + Y<sub>t-1</sub> + Y<sub>t-2</sub>) / 3</div>
+<p>Rolling statistics are useful for smoothing, trend visualization, volatility analysis, and feature engineering.</p>
+</section>
+
+<section class="card" id="s13">
+<h2>13. Lag and Differencing</h2>
+<h3>Lag</h3>
+<p>A lag feature shifts observations backward so the current row contains information from a previous time.</p>
+<pre><code>df['lag_1'] = df['Sales'].shift(1)
+df['lag_7'] = df['Sales'].shift(7)</code></pre>
+<div class="formula">Lag 1 = Y<sub>t-1</sub></div>
+<h3>First Difference</h3>
+<div class="formula">ΔY<sub>t</sub> = Y<sub>t</sub> − Y<sub>t-1</sub></div>
+<pre><code>df['difference'] = df['Sales'].diff()</code></pre>
+<p>Differencing is commonly used to remove a stochastic trend and help make a series stationary.</p>
+</section>
+
+<section class="card" id="s14">
+<h2>14. Stationarity</h2>
+<p>Stationarity is a central idea in classical time-series analysis.</p>
+<p>Informally, a stationary series has statistical behavior that remains stable over time. In many practical settings this includes a stable mean level, stable variance, and a stable dependence structure.</p>
+<h3>Why does it matter?</h3>
+<p>Many classical models are built around stable statistical relationships. Strong trends or changing variance can make those assumptions inappropriate.</p>
+<div class="note"><strong>Do not say:</strong> “Stationary means the values never change.”<br>
+<strong>Say:</strong> “A stationary series can fluctuate; its statistical properties are approximately stable over time.”</div>
+</section>
+
+<section class="card" id="s15">
+<h2>15. ADF and KPSS Tests</h2>
+<h3>Augmented Dickey-Fuller (ADF)</h3>
+<p>ADF tests for a unit root. A common interpretation is:</p>
+<div class="formula">H<sub>0</sub>: non-stationary / unit root<br>H<sub>1</sub>: stationary</div>
+<pre><code>from statsmodels.tsa.stattools import adfuller
+
+result = adfuller(df['Sales'].dropna())
+print('ADF statistic:', result[0])
+print('p-value:', result[1])</code></pre>
+<p>Typically, p &lt; 0.05 provides evidence against the null of a unit root.</p>
+<h3>KPSS</h3>
+<div class="formula">H<sub>0</sub>: stationary<br>H<sub>1</sub>: non-stationary</div>
+<pre><code>from statsmodels.tsa.stattools import kpss
+
+stat, p_value, _, _ = kpss(df['Sales'].dropna(), regression='c')
+print('KPSS statistic:', stat)
+print('p-value:', p_value)</code></pre>
+<p>Using both tests can give a more nuanced diagnosis because their null hypotheses differ.</p>
+</section>
+
+<section class="card" id="s16">
+<h2>16. Autocorrelation and ACF</h2>
+<p><strong>Autocorrelation</strong> measures the correlation between a series and its own lagged values.</p>
+<div class="formula">ACF(k) = Corr(Y<sub>t</sub>, Y<sub>t-k</sub>)</div>
+<p>For example, ACF at lag 1 measures how related current values are to values one period earlier.</p>
+<pre><code>from statsmodels.graphics.tsaplots import plot_acf
+
+plot_acf(df['Sales'].dropna(), lags=30)
+plt.show()</code></pre>
+<p>ACF helps diagnose temporal dependence and can help identify MA terms and seasonal structure.</p>
+</section>
+
+<section class="card" id="s17">
+<h2>17. PACF</h2>
+<p><strong>Partial Autocorrelation Function</strong> measures the relationship between the current value and a lag after accounting for the effects of shorter lags.</p>
+<pre><code>from statsmodels.graphics.tsaplots import plot_pacf
+
+plot_pacf(df['Sales'].dropna(), lags=30)
+plt.show()</code></pre>
+<p>A useful introductory rule is:</p>
+<ul>
+<li>PACF often helps suggest the order of an AR component.</li>
+<li>ACF often helps suggest the order of an MA component.</li>
+</ul>
+<p>These are diagnostic guidelines, not absolute rules. Model selection should also use residual diagnostics and validation performance.</p>
+</section>
+
+<section class="card" id="s18">
+<h2>18. Time Series Decomposition</h2>
+<p>Decomposition separates a series into interpretable components.</p>
+<pre><code>from statsmodels.tsa.seasonal import seasonal_decompose
+
+result = seasonal_decompose(
+    df['Sales'],
+    model='additive',
+    period=12
+)
+result.plot()
+plt.show()</code></pre>
+<p>The usual output includes observed, trend, seasonal, and residual components.</p>
+</section>
+
+<section class="card" id="s19">
+<h2>19. Forecasting</h2>
+<p><strong>Forecasting</strong> means estimating future values using information available up to the forecasting origin.</p>
+<p>Examples:</p>
+<ul>
+<li>Forecast next month's sales.</li>
+<li>Forecast tomorrow's electricity demand.</li>
+<li>Forecast next week's website traffic.</li>
+<li>Forecast future inventory requirements.</li>
+</ul>
+<h3>Forecast horizon</h3>
+<p>If we predict the next 30 daily observations, the horizon is 30 days.</p>
+</section>
+
+<section class="card" id="s20">
+<h2>20. Naive and Baseline Models</h2>
+<h3>Naive forecast</h3>
+<div class="formula">Ŷ<sub>t+1</sub> = Y<sub>t</sub></div>
+<p>The next value is predicted as the latest observed value.</p>
+<h3>Seasonal naive</h3>
+<p>The forecast uses the value from the corresponding previous season. For monthly data with yearly seasonality, the forecast for January may use the previous January.</p>
+<div class="note">Baseline models are essential. A sophisticated model should beat a simple baseline on an appropriate holdout period before you trust the additional complexity.</div>
+</section>
+
+<section class="card" id="s21">
+<h2>21. Exponential Smoothing</h2>
+<p>Exponential smoothing gives more weight to recent observations.</p>
+<div class="formula">F<sub>t+1</sub> = αY<sub>t</sub> + (1−α)F<sub>t</sub></div>
+<p>where 0 &lt; α &lt; 1.</p>
+<ul>
+<li>Simple exponential smoothing: mainly level.</li>
+<li>Holt's method: level + trend.</li>
+<li>Holt-Winters / seasonal exponential smoothing: level + trend + seasonality.</li>
+</ul>
+</section>
+
+<section class="card" id="s22">
+<h2>22. AR, MA and ARMA</h2>
+<h3>Autoregressive (AR)</h3>
+<p>AR models express the current value using previous observations.</p>
+<div class="formula">Y<sub>t</sub> = c + φ<sub>1</sub>Y<sub>t-1</sub> + ... + φ<sub>p</sub>Y<sub>t-p</sub> + ε<sub>t</sub></div>
+<h3>Moving Average (MA)</h3>
+<p>In the statistical MA model, current values depend on current and past forecast errors.</p>
+<div class="formula">Y<sub>t</sub> = c + ε<sub>t</sub> + θ<sub>1</sub>ε<sub>t-1</sub> + ... + θ<sub>q</sub>ε<sub>t-q</sub></div>
+<div class="warning"><strong>Important distinction:</strong> Statistical MA is not the same concept as a simple moving-average smoother.</div>
+<h3>ARMA</h3>
+<p>ARMA combines autoregressive and moving-average components and is generally applied to stationary series.</p>
+</section>
+
+<section class="card" id="s23">
+<h2>23. ARIMA</h2>
+<p>ARIMA stands for <strong>AutoRegressive Integrated Moving Average</strong>.</p>
+<div class="formula">ARIMA(p, d, q)</div>
+<table>
+<tr><th>Parameter</th><th>Meaning</th></tr>
+<tr><td>p</td><td>Number/order of autoregressive terms.</td></tr>
+<tr><td>d</td><td>Order of differencing.</td></tr>
+<tr><td>q</td><td>Number/order of moving-average error terms.</td></tr>
+</table>
+<p>For example, ARIMA(2,1,1) indicates two AR terms, first-order differencing, and one MA term.</p>
+<h3>Conceptual workflow</h3>
+<p>Inspect series → diagnose stationarity → difference when appropriate → examine ACF/PACF → fit candidate models → diagnose residuals → validate forecasts.</p>
+</section>
+
+<section class="card" id="s24">
+<h2>24. SARIMA</h2>
+<p>SARIMA extends ARIMA to explicitly model seasonal behavior.</p>
+<div class="formula">SARIMA(p,d,q)(P,D,Q,s)</div>
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>p,d,q</td><td>Non-seasonal AR, differencing, and MA orders.</td></tr>
+<tr><td>P,D,Q</td><td>Seasonal AR, seasonal differencing, and seasonal MA orders.</td></tr>
+<tr><td>s</td><td>Seasonal period.</td></tr>
+</table>
+<p>For monthly data with yearly seasonality, s is commonly 12. For daily data with weekly seasonality, s may be 7.</p>
+</section>
+
+<section class="card" id="s25">
+<h2>25. Machine Learning for Time Series</h2>
+<p>Time-series forecasting can be transformed into supervised learning by creating features from the past.</p>
+<p>Example:</p>
+<div class="formula">[Lag 1, Lag 7, Rolling Mean, Temperature, Holiday, Day of Week] → Future Sales</div>
+<p>Models can include linear regression, random forest, gradient boosting, XGBoost, and other supervised algorithms.</p>
+<p>ML is especially useful when external predictors, nonlinear relationships, and rich feature sets are important.</p>
+</section>
+
+<section class="card" id="s26">
+<h2>26. Feature Engineering</h2>
+<h3>Lag features</h3>
+<pre><code>df['lag_1'] = df['Sales'].shift(1)
+df['lag_7'] = df['Sales'].shift(7)
+df['lag_30'] = df['Sales'].shift(30)</code></pre>
+<h3>Rolling features</h3>
+<pre><code>df['rolling_7_mean'] = df['Sales'].rolling(7).mean()
+df['rolling_7_std'] = df['Sales'].rolling(7).std()</code></pre>
+<h3>Calendar features</h3>
+<pre><code>df['year'] = df.index.year
+df['month'] = df.index.month
+df['dayofweek'] = df.index.dayofweek
+df['quarter'] = df.index.quarter</code></pre>
+<p>Other features may include holidays, promotions, weather, prices, events, and domain-specific variables.</p>
+</section>
+
+<section class="card" id="s27">
+<h2>27. Time-Based Validation</h2>
+<p>Randomly shuffling a time series before splitting can introduce future information into training and produce overly optimistic results.</p>
+<h3>Chronological holdout</h3>
+<div class="formula">Past data → Training &nbsp;&nbsp; | &nbsp;&nbsp; Future data → Test</div>
+<pre><code>train = df.iloc[:-30]
+test = df.iloc[-30:]</code></pre>
+<h3>Walk-forward validation</h3>
+<p>Train on an initial history, forecast the next period, expand or move the training window, and repeat.</p>
+<p>This better imitates the real forecasting process.</p>
+</section>
+
+<section class="card" id="s28">
+<h2>28. Forecast Evaluation</h2>
+<h3>MAE</h3>
+<div class="formula">MAE = (1/n) Σ |Y − Ŷ|</div>
+<p>Average absolute error.</p>
+<h3>MSE</h3>
+<div class="formula">MSE = (1/n) Σ (Y − Ŷ)²</div>
+<p>Penalizes large errors strongly.</p>
+<h3>RMSE</h3>
+<div class="formula">RMSE = √MSE</div>
+<p>Same units as the target.</p>
+<h3>MAPE</h3>
+<div class="formula">MAPE = (100/n) Σ |(Y − Ŷ)/Y|</div>
+<p>Expresses error as a percentage, but can be problematic when actual values are zero or near zero.</p>
+<div class="note">Model selection should consider business impact, forecast horizon, error distribution, and appropriate baselines—not just one metric.</div>
+</section>
+
+<section class="card" id="s29">
+<h2>29. LSTM and Deep Learning</h2>
+<p><strong>LSTM (Long Short-Term Memory)</strong> is a recurrent neural-network architecture designed to learn sequential dependencies using gated memory mechanisms.</p>
+<h3>Sliding-window idea</h3>
+<p>Suppose the sequence is:</p>
+<div class="formula">10, 20, 30, 40, 50, 60, 70</div>
+<p>With sequence length 3:</p>
+<div class="formula">[10,20,30] → 40<br>[20,30,40] → 50<br>[30,40,50] → 60<br>[40,50,60] → 70</div>
+<h3>LSTM input shape</h3>
+<div class="formula">(samples, timesteps, features)</div>
+<p>For shape (1000, 12, 1): 1000 sequences, 12 time steps per sequence, and 1 feature per time step.</p>
+<p>Other deep-learning approaches include GRU and transformer-based sequence models. More complexity does not automatically mean better forecasting.</p>
+</section>
+
+<section class="card" id="s30">
+<h2>30. Complete End-to-End Workflow</h2>
+<div class="definition">
+<strong>Business problem</strong><br>
+↓<br>
+Define target, forecast horizon, frequency and business objective<br>
+↓<br>
+Collect historical data and external variables<br>
+↓<br>
+Parse and validate timestamps<br>
+↓<br>
+Sort chronologically and check frequency<br>
+↓<br>
+Handle missing values, duplicates and outliers appropriately<br>
+↓<br>
+Visualize the series<br>
+↓<br>
+Study trend, seasonality, cycles and variance<br>
+↓<br>
+Resample or aggregate when justified<br>
+↓<br>
+Create rolling and lag diagnostics/features<br>
+↓<br>
+Check stationarity when required by the chosen method<br>
+↓<br>
+Use ADF/KPSS and ACF/PACF as diagnostics<br>
+↓<br>
+Create chronological train/validation/test periods<br>
+↓<br>
+Build a baseline<br>
+↓<br>
+Fit candidate statistical / ML / DL models<br>
+↓<br>
+Validate using time-aware evaluation<br>
+↓<br>
+Diagnose residuals and errors<br>
+↓<br>
+Select the model based on evidence<br>
+↓<br>
+Forecast the future<br>
+↓<br>
+Monitor performance after deployment
+</div>
+</section>
+
+<section class="card" id="s31">
+<h2>31. Common Mistakes</h2>
+<table>
+<tr><th>Mistake</th><th>Why it is a problem</th></tr>
+<tr><td>Random train-test split</td><td>Can leak future information.</td></tr>
+<tr><td>Ignoring time order</td><td>Destroys temporal structure.</td></tr>
+<tr><td>Using future features</td><td>Creates leakage unavailable at prediction time.</td></tr>
+<tr><td>Ignoring seasonality</td><td>Can produce systematically poor forecasts.</td></tr>
+<tr><td>Blindly differencing</td><td>Can remove useful structure and complicate interpretation.</td></tr>
+<tr><td>Using MAPE with zero actuals</td><td>Percentage error becomes undefined or unstable.</td></tr>
+<tr><td>Skipping a baseline</td><td>You cannot tell whether model complexity adds value.</td></tr>
+<tr><td>Assuming LSTM is always best</td><td>Complex models may overfit or add unnecessary complexity.</td></tr>
+<tr><td>Ignoring residual diagnostics</td><td>Remaining structure may indicate model inadequacy.</td></tr>
+</table>
+</section>
+
+<section class="card" id="s32">
+<h2>32. Classroom Questions</h2>
+<div class="qa"><strong>Q1. What makes time-series data different?</strong><br>Temporal order carries information and observations can be dependent across time.</div>
+<div class="qa"><strong>Q2. What is trend?</strong><br>Long-term direction of a series.</div>
+<div class="qa"><strong>Q3. What is seasonality?</strong><br>A repeating pattern associated with a fixed time period.</div>
+<div class="qa"><strong>Q4. What is lag?</strong><br>A previous observation relative to the current time.</div>
+<div class="qa"><strong>Q5. Why is stationarity important?</strong><br>Many classical time-series methods rely on stable statistical behavior.</div>
+<div class="qa"><strong>Q6. What is differencing?</strong><br>Subtracting a previous observation from the current observation to model changes and often reduce trend.</div>
+<div class="qa"><strong>Q7. ADF null hypothesis?</strong><br>Commonly, the series has a unit root / is non-stationary.</div>
+<div class="qa"><strong>Q8. KPSS null hypothesis?</strong><br>Stationarity.</div>
+<div class="qa"><strong>Q9. ARIMA parameters?</strong><br>p = AR order, d = differencing order, q = MA order.</div>
+<div class="qa"><strong>Q10. Why not random split?</strong><br>It can allow future information into training and invalidate the forecasting evaluation.</div>
+</section>
+
+<section class="card" id="s33">
+<h2>33. Final Cheat Sheet</h2>
+<table>
+<tr><th>Concept</th><th>Remember</th></tr>
+<tr><td>Time Series</td><td>Observations ordered by time.</td></tr>
+<tr><td>Trend</td><td>Long-term direction.</td></tr>
+<tr><td>Seasonality</td><td>Fixed-period repeating pattern.</td></tr>
+<tr><td>Cycle</td><td>Long-term fluctuation without necessarily fixed periodicity.</td></tr>
+<tr><td>Noise</td><td>Unexplained/random variation.</td></tr>
+<tr><td>Resampling</td><td>Change frequency and aggregate appropriately.</td></tr>
+<tr><td>Rolling Mean</td><td>Smooth a moving window.</td></tr>
+<tr><td>Lag</td><td>Previous observation.</td></tr>
+<tr><td>Differencing</td><td>Current value minus previous value.</td></tr>
+<tr><td>Stationarity</td><td>Stable statistical behavior over time.</td></tr>
+<tr><td>ADF</td><td>Null commonly represents a unit root.</td></tr>
+<tr><td>KPSS</td><td>Null represents stationarity.</td></tr>
+<tr><td>ACF</td><td>Correlation with own lags.</td></tr>
+<tr><td>PACF</td><td>Correlation with a lag after accounting for shorter lags.</td></tr>
+<tr><td>AR</td><td>Uses past observations.</td></tr>
+<tr><td>MA</td><td>Uses past errors.</td></tr>
+<tr><td>ARIMA</td><td>AR + differencing + MA.</td></tr>
+<tr><td>SARIMA</td><td>ARIMA + seasonal structure.</td></tr>
+<tr><td>ML</td><td>Uses engineered temporal/external features.</td></tr>
+<tr><td>LSTM</td><td>Deep sequence model using gated memory.</td></tr>
+<tr><td>MAE/RMSE</td><td>Forecast error measures.</td></tr>
+<tr><td>Walk-forward</td><td>Time-aware validation that simulates future forecasting.</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>Suggested Teaching Sequence</h2>
+<ol>
+<li>Introduction and real-world applications</li>
+<li>Time-series terminology and data types</li>
+<li>DateTime and data preparation</li>
+<li>Visualization and EDA</li>
+<li>Trend, seasonality, cycles and noise</li>
+<li>Additive vs multiplicative decomposition</li>
+<li>Resampling and rolling statistics</li>
+<li>Lag and differencing</li>
+<li>Stationarity</li>
+<li>ADF and KPSS</li>
+<li>ACF and PACF</li>
+<li>Decomposition</li>
+<li>Forecasting and baselines</li>
+<li>Exponential smoothing</li>
+<li>AR, MA, ARMA</li>
+<li>ARIMA</li>
+<li>SARIMA</li>
+<li>Machine-learning forecasting</li>
+<li>Feature engineering</li>
+<li>Time-aware validation</li>
+<li>Forecast evaluation</li>
+<li>LSTM and sequence preparation</li>
+<li>Complete real-world project</li>
+</ol>
+</section>
+
+<footer>
+Time Series in Data Science — Complete Theoretical Teaching Manual
+</footer>
+</main>
+</body>
+</html>
